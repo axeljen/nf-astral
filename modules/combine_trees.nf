@@ -1,5 +1,4 @@
 process COMBINE_TREES {
-    publishDir "${params.outdir}/gene_trees", mode: 'copy'
     label "small"
 
     input:

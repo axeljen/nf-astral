@@ -5,6 +5,7 @@ nextflow.enable.dsl = 2
 include { INDEX_REFERENCE   } from './modules/index_reference'
 include { INDEX_VCF         } from './modules/index_vcf'
 include { MAKE_WINDOWS      } from './modules/make_windows'
+include { MAKE_RANDOM_WINDOWS } from './modules/make_random_windows'
 include { PREPARE_MASK      } from './modules/prepare_mask'
 include { MASK_GENOME       } from './modules/mask_genome'
 include { CONSENSUS         } from './modules/consensus'
@@ -68,11 +69,17 @@ workflow {
     PREPARE_MASK(ch_samples, INDEX_REFERENCE.out.genome_file.first())
 
     // ---- windows across the genome ----
-    MAKE_WINDOWS(INDEX_REFERENCE.out.genome_file)
-
-    ch_windows = MAKE_WINDOWS.out.bed
-        .splitCsv(sep: '\t')
-        .map { chrom, start, end, window_id -> tuple(chrom, start, end, window_id) }
+    if (params.window_number) {
+        MAKE_RANDOM_WINDOWS(INDEX_REFERENCE.out.genome_file)
+        ch_windows = MAKE_RANDOM_WINDOWS.out.bed
+            .splitCsv(sep: '\t')
+            .map { chrom, start, end, window_id -> tuple(chrom, start, end, window_id) }
+    } else {
+        MAKE_WINDOWS(INDEX_REFERENCE.out.genome_file)
+        ch_windows = MAKE_WINDOWS.out.bed
+            .splitCsv(sep: '\t')
+            .map { chrom, start, end, window_id -> tuple(chrom, start, end, window_id) }
+    }
 
     // ---- per-sample consensus genome (computed once per sample) ----
     if (params.bamfiles) {
@@ -189,21 +196,20 @@ workflow {
         locus_trees = COMBINE_TREES.out.trees
         filtering_summary = SUMMARIZE_FILTERING.out.summary
         sample_survival = SUMMARIZE_SAMPLE_SURVIVAL.out.summary
-
     }
 
     output {
         species_tree {
-            path "${params.name}"
+            mode "${params.publish_mode}"
         }
         locus_trees {
-            path "${params.name}"
+            mode "${params.publish_mode}"
         }
         filtering_summary {
-            path "${params.name}"
+            mode "${params.publish_mode}"
         }
         sample_survival {
-            path "${params.name}"
+            mode "${params.publish_mode}"
         }
      }
     
