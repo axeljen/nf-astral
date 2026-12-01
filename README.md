@@ -141,6 +141,7 @@ window extraction, alignment filtering, and tree construction.
 |--------------------------|-----------|-----------------------------------------------------------|
 | `--window_size`          | `10000`   | Length (bp) of each window                                 |
 | `--window_step`          | `200000`  | Distance (bp) between window starts                        |
+| `--window_number`        | `null`    | Number of (randomly positioned) windows to extract (overrides `--window_step`)  |
 | `--consensus_mode`       | `iupac`   | `iupac` for ambiguity codes, or a haplotype number (`1`/`2`) for `bcftools consensus -H` |
 | `--angsd_mode`           | `random`  | BAM/CRAM consensus: `random` read base or `majority` base |
 | `--angsd_seed`           | `1`       | Random seed for ANGSD consensus |
