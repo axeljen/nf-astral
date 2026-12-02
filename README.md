@@ -116,6 +116,10 @@ the directory where Nextflow is launched. Alignments must be coordinate-sorted;
 the reference must match the one used to create the alignments, especially
 for CRAM decoding.
 
+## Running on HPC
+
+Nextflow makes the pipeline easy to run on high performance compute clusters with job schedulers. There is currently an example script `assets/arrhenius_example.sh` for running on the Arrhenius cluster, but this can be adapted for other HPC environments by modifying the job scheduler directives and point to the required software installations.
+
 ### Samplesheet (`--samplesheet`)
 
 CSV with a header row and one line per sample (see
