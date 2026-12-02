@@ -7,7 +7,7 @@ process INDEX_REFERENCE {
 
     output:
     path "${reference_name}",           emit: fasta
-    path "${reference_name}.{fai,gzi}", emit: indexes
+    path "${reference_name}.{fai,gzi}", includeInputs: true, emit: indexes
     path "genome.txt",                  emit: genome_file
 
     script:
