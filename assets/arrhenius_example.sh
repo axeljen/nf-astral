@@ -16,6 +16,9 @@ VCF=<path/to/vcf_file.vcf.gz>
 # file that lists samples and their associated mappability masks
 SAMPLE_SHEET=<path/to/sample_sheet.csv>
 
+# Path to the reference genome (fasta format)
+REFERENCE=<path/to/reference_genome.fasta>
+
 # number of random windows to generate
 N_WINDOWS=1000
 
@@ -47,7 +50,8 @@ nextflow run axeljen/nf-astral \
     --max_sample_missing $MAX_MISSING_SAMPLE \
     --min_length $MIN_LENGTH \
     --vcf $VCF \
-    --sample_sheet $SAMPLE_SHEET \
+    --reference $REFERENCE \
+    --samplesheet $SAMPLE_SHEET \
     --outdir $OUTPUT \
     --slurm_account $SLURM_JOB_ACCOUNT \
     --scratch_dir $SCRATCH_DIR
