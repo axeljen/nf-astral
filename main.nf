@@ -16,6 +16,7 @@ include { VALIDATE_VCF_SAMPLES } from './modules/validate_vcf_samples'
 include { EXTRACT_WINDOW_SEQ } from './modules/extract_window_seq'
 include { COMBINE_TREES     } from './modules/combine_trees'
 include { ASTRAL            } from './modules/astral'
+include { ASTRAL4 } from './modules/astral4'
 include { SUMMARIZE_FILTERING } from './modules/summarize_filtering'
 include { SUMMARIZE_SAMPLE_SURVIVAL } from './modules/summarize_sample_retention'
 
@@ -179,7 +180,11 @@ workflow {
 
     // ---- species tree ----
     COMBINE_TREES(ch_trees.collect())
-    ASTRAL(COMBINE_TREES.out.trees)
+    if (params.astral_version == "astral4") {
+        ASTRAL4(COMBINE_TREES.out.trees)
+    } else {
+        ASTRAL(COMBINE_TREES.out.trees)
+    }
 
     // ---- summary files ----
     SUMMARIZE_FILTERING(EXTRACT_WINDOW_SEQ.out.filter_summary.collect())
@@ -192,7 +197,7 @@ workflow {
     SUMMARIZE_SAMPLE_SURVIVAL(ch_sample_names, ch_collected_alignments)
 
     publish: 
-        species_tree = ASTRAL.out.tree
+        species_tree = params.astral_version == "astral4" ? ASTRAL4.out.tree : ASTRAL.out.tree
         locus_trees = COMBINE_TREES.out.trees
         filtering_summary = SUMMARIZE_FILTERING.out.summary
         sample_survival = SUMMARIZE_SAMPLE_SURVIVAL.out.summary
