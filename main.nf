@@ -70,8 +70,8 @@ workflow {
     PREPARE_MASK(ch_samples, INDEX_REFERENCE.out.genome_file.first())
 
     // ---- windows across the genome ----
-    ch_genome = params.genome
-        ? Channel.fromPath(params.genome, checkIfExists: true)
+    ch_genome = params.scaffolds
+        ? Channel.fromPath(params.scaffolds, checkIfExists: true)
         : INDEX_REFERENCE.out.genome_file
 
     if (params.window_number) {

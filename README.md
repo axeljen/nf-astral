@@ -116,7 +116,7 @@ the directory where Nextflow is launched. Alignments must be coordinate-sorted;
 the reference must match the one used to create the alignments, especially
 for CRAM decoding.
 
-To restrict windows to selected scaffolds, add `--genome selected.genome`.
+To restrict windows to selected scaffolds, add `--scaffolds selected.genome`.
 This is a tab-separated, two-column bedtools genome file containing scaffold
 names and their lengths in bp, matching the reference:
 
@@ -126,7 +126,7 @@ scaffold_3	250000
 ```
 
 Only listed scaffolds are used for regular or random window generation.
-If `--genome` is omitted, the genome file produced by `INDEX_REFERENCE`
+If `--scaffolds` is omitted, the genome file produced by `INDEX_REFERENCE`
 from the reference FASTA index is used instead. Consensus generation and
 callable-mask preparation still use the full reference.
 
@@ -157,7 +157,7 @@ window extraction, alignment filtering, and tree construction.
 
 | Parameter               | Default   | Description                                              |
 |--------------------------|-----------|-----------------------------------------------------------|
-| `--genome`               | `null`    | Optional scaffold/length genome file for window generation; defaults to the indexed reference |
+| `--scaffolds`            | `null`    | Optional scaffold/length genome file for window generation; defaults to the indexed reference |
 | `--window_size`          | `10000`   | Length (bp) of each window                                 |
 | `--window_step`          | `200000`  | Distance (bp) between window starts                        |
 | `--window_number`        | `null`    | Number of (randomly positioned) windows to extract (overrides `--window_step`)  |

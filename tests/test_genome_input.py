@@ -50,7 +50,7 @@ params.min_length = 1
 """)
         command = ["nextflow", "-C", str(config), "run", "main.nf"]
         if genome is not None:
-            command += ["--genome", genome]
+            command += ["--scaffolds", genome]
         if random:
             command += ["--window_number", "8"]
         return subprocess.run(
