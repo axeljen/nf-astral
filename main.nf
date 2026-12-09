@@ -69,11 +69,6 @@ workflow {
     INDEX_REFERENCE(ch_reference)
     PREPARE_MASK(ch_samples, INDEX_REFERENCE.out.genome_file.first())
 
-    // ---- genome file for window generation
-    // ---- use custom if supplied, otherwise output from index
-    if (
-
-
     // ---- windows across the genome ----
     ch_genome = params.scaffolds
         ? Channel.fromPath(params.scaffolds, checkIfExists: true)
