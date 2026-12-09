@@ -70,13 +70,17 @@ workflow {
     PREPARE_MASK(ch_samples, INDEX_REFERENCE.out.genome_file.first())
 
     // ---- windows across the genome ----
+    ch_genome = params.genome
+        ? Channel.fromPath(params.genome, checkIfExists: true)
+        : INDEX_REFERENCE.out.genome_file
+
     if (params.window_number) {
-        MAKE_RANDOM_WINDOWS(INDEX_REFERENCE.out.genome_file)
+        MAKE_RANDOM_WINDOWS(ch_genome)
         ch_windows = MAKE_RANDOM_WINDOWS.out.bed
             .splitCsv(sep: '\t')
             .map { chrom, start, end, window_id -> tuple(chrom, start, end, window_id) }
     } else {
-        MAKE_WINDOWS(INDEX_REFERENCE.out.genome_file)
+        MAKE_WINDOWS(ch_genome)
         ch_windows = MAKE_WINDOWS.out.bed
             .splitCsv(sep: '\t')
             .map { chrom, start, end, window_id -> tuple(chrom, start, end, window_id) }
